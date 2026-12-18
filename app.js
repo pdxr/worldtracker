@@ -148,7 +148,7 @@ function makeMap(box, o) {
   keyEl.style.display = keyEl.innerHTML ? "" : "none";
  }
  function layout() {
-  W = box.clientWidth; H = box.clientHeight; if (!W || !FEATS) return;
+  W = svgEl.clientWidth || box.clientWidth; H = svgEl.clientHeight || box.clientHeight; if (!W || !FEATS) return;
   svg.attr("viewBox", `0 0 ${W} ${H}`);
   proj.fitExtent([[8, 8], [W - 8, H - 8]], {type: "Sphere"});
   zoom.translateExtent([[-W * .2, -H * .2], [W * 1.2, H * 1.2]]);
@@ -251,13 +251,13 @@ function homeFill(f) {
  const r = relOf(lens, id); return r ? RELC[r] : null;
 }
 function homeKey() {
- let h = lens === "conflict" ? [4,3,2,1].map(l => `<span><i class="dot" style="background:${LVC[l]}"></i>${LV[l]}</span>`).join("")
-  : ["ally","partner","rival","adversary","claimed"].filter(r => L[lens][r]?.length).map(r => `<span><i class="sqm" style="background:${RELC[r]}"></i>${REL[r]}</span>`).join("") + `<span><i class="sqm" style="background:var(--land)"></i>Neutral</span>`;
- if (layers.has("i")) h += `<span>${dm("sabotage")}Incident</span>`;
- h += `<span><i class="dot" style="background:transparent;box-shadow:0 0 0 2px #fff"></i>Pulsing ring: new</span>`;
- if (E.some(x => x.lat != null)) h += `<span>${star}Editor's column</span>`;
- if (layers.has("c")) h += `<span>${sq("russia")}Cyberattack</span>`;
- if (layers.has("s")) h += Object.keys(SCT).map(t => `<span>${tri(t)}${esc(SCT[t][0])}</span>`).join("");
+ const from = PERIODS[period], grp = (t, items) => items ? `<div class="kg"><b>${t}</b>${items}</div>` : "";
+ let h = grp(lens === "conflict" ? "Conflicts" : esc(L[lens].label), lens === "conflict" ? [4,3,2,1].map(l => `<span><i class="dot" style="background:${LVC[l]}"></i>${LV[l]}</span>`).join("")
+  : ["ally","partner","rival","adversary","claimed"].filter(r => L[lens][r]?.length).map(r => `<span><i class="sqm" style="background:${RELC[r]}"></i>${REL[r]}</span>`).join("") + `<span><i class="sqm" style="background:var(--land)"></i>Neutral</span>`);
+ if (layers.has("i")) { const on = new Set(I.filter(i => i.date >= from).map(i => i.cat)); h += grp("Incidents", Object.keys(ICAT).filter(c => on.has(c)).map(c => `<span>${dm(c)}${esc(ICAT[c][0])}</span>`).join("")); }
+ if (layers.has("c")) { const on = new Set(Y.filter(y => y.date >= from).map(y => y.origin)); h += grp("Cyberattacks by origin", Object.keys(CYO).filter(o => on.has(o)).map(o => `<span>${sq(o)}${esc(CYO[o][0])}</span>`).join("")); }
+ if (layers.has("s")) h += grp("Statecraft", Object.keys(SCT).map(t => `<span>${tri(t)}${esc(SCT[t][0])}</span>`).join(""));
+ h += grp("Also", `<span><i class="dot" style="background:transparent;box-shadow:0 0 0 2px var(--ink)"></i>Pulsing ring: new</span>` + (layers.has("c") ? `<span><i class="sqm" style="background:transparent;box-shadow:0 0 0 2px #ff2d1f"></i>Red outline: AI used</span>` : "") + (E.some(x => x.lat != null && x.date >= from) ? `<span>${star}Editor's column</span>` : ""));
  return h;
 }
 function homeData() {

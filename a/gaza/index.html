@@ -135,6 +135,8 @@ g.on .ip{stroke:#111;stroke-width:3px}
 .tip{position:absolute;pointer-events:none;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:14px;line-height:1.35;max-width:250px;box-shadow:0 4px 18px rgba(0,0,0,.25);display:none}
 .key{position:absolute;left:12px;bottom:12px;background:color-mix(in srgb,var(--card) 90%,transparent);border-radius:6px;padding:8px 12px;font-size:13px;display:flex;flex-wrap:wrap;gap:4px 14px;max-width:calc(100% - 24px)}
 .key span{display:inline-flex;align-items:center}
+.key .kg{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;flex-basis:100%}.key .kg b{font-size:11px;text-transform:uppercase;letter-spacing:.06em;opacity:.7;margin-right:2px}
+.key{flex-direction:column;flex-wrap:nowrap}
 .hint{position:absolute;left:12px;top:12px;font-size:13px;color:#e8eef0;background:rgba(0,0,0,.4);padding:4px 10px;border-radius:999px}
 aside.panel{position:relative;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--red);border-radius:6px;padding:20px;max-height:min(70vh,660px);overflow:auto}
 @media(max-width:1000px){aside.panel{max-height:none}}
@@ -257,7 +259,7 @@ dl.facts dd{margin:2px 0 0}
 .hero .ctlbar button{min-height:36px;padding:0 12px;font-size:14px;background:color-mix(in srgb,var(--card) 92%,transparent)}
 .hero .ctlbar button[aria-pressed=true]{background:var(--ink)}
 .newn{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--mute)}
-@media(max-width:1000px){.tally{position:static;width:auto;border-radius:0;box-shadow:none}.hero aside.panel{position:relative;right:auto;top:auto;width:auto;max-height:none;box-shadow:none;border-radius:0;margin:0}.hero .ctlbar{right:12px;bottom:auto;top:auto;position:static;padding:10px 12px;background:var(--bg)}.hero{background:none}.hero .mapbox{height:58vh;min-height:340px}}
+@media(max-width:1000px){.tally{position:static;width:auto;border-radius:0;box-shadow:none}.hero aside.panel{position:relative;right:auto;top:auto;width:auto;max-height:none;box-shadow:none;border-radius:0;margin:0}.hero .ctlbar{right:12px;bottom:auto;top:auto;position:static;padding:10px 12px;background:var(--bg)}.hero{background:none}.hero .mapbox{height:auto;min-height:0;touch-action:auto}.hero .mapbox svg{height:58vh;min-height:340px;touch-action:none}.hero .key{font-size:12.5px;position:static;max-width:none;border-radius:0;background:var(--bg);padding:10px 12px}}
 footer{background:var(--ink);color:var(--bg);font-size:14px}
 footer a{color:inherit}
 footer p{max-width:90ch;color:color-mix(in srgb,var(--bg) 78%,transparent)}
