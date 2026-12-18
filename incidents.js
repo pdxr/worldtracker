@@ -150,6 +150,17 @@ window.INCIDENTS = [
  src:["PBS NewsHour","https://www.pbs.org/newshour/world/car-bomb-kills-russian-general-in-moscow"]},
 
 // ---------- Ukraine ----------
+{id:"boat-strike-1217", date:"2026-12-17", place:"Caribbean Sea", lat:15.2, lon:-72.5, cat:"strike", conflict:"venezuela", approx:true, added:"2026-12-18T14:26:00Z",
+ title:"Latest US strike on an alleged drug boat kills three",
+ what:"US Southern Command said it struck a vessel with \"active involvement in narco-trafficking\" in the Caribbean, killing \"three narco-terrorists\"; it gave no evidence. It was the fourth such strike in about three weeks. At least 253 people have been killed in at least 76 boat strikes in the Caribbean and eastern Pacific since September 2025.",
+ who:"US military (Southern Command).",
+ views:[["US administration","President Trump says the US is in \"armed conflict\" with cartels."],["Critics","Democratic lawmakers, military legal scholars and human rights groups call the strikes extrajudicial killings; survivors and victims' families have sued."]],
+ src:["Al Jazeera","https://www.aljazeera.com/news/2026/12/18/us-military-strike-on-boat-in-the-caribbean-kills-three-people"], also:["Euronews"]},
+{id:"luhansk-minibus", date:"2026-12-18", place:"Russian-occupied Luhansk Oblast, Ukraine", lat:48.57, lon:39.31, cat:"strike", conflict:"ukraine", approx:true, single:true, added:"2026-12-18T14:26:00Z",
+ title:"Strike on a minibus in occupied Luhansk kills three, Russian-installed leader says",
+ what:"Leonid Pasechnik, the Russian-installed leader of occupied Luhansk Oblast, said a Ukrainian strike hit a public minibus during the morning rush hour, killing three people and wounding eight. He did not name the town; there was no independent confirmation.",
+ who:"Ukraine, according to the Russian-installed authorities. No Ukrainian comment was reported.",
+ src:["Yahoo News UK (The Independent)","https://uk.news.yahoo.com/three-killed-ukrainian-strike-occupied-071710339.html"]},
 {id:"kerch-bridge-1218", date:"2026-12-18", place:"Kerch Bridge, Crimea", lat:45.31, lon:36.51, cat:"strike", conflict:"ukraine", added:"2026-12-18T10:26:00Z",
  title:"Ukraine strikes the Kerch Bridge again, Russian-installed official says",
  what:"Sergei Aksyonov, the Russian-appointed head of Crimea, said the Kerch Bridge linking the peninsula to Russia came under another air attack early on 18 December. Emergency services were working at the scene and traffic was suspended; he did not describe any damage. The bridge was also attacked with missiles and drones last month.",
