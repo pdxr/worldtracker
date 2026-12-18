@@ -150,6 +150,11 @@ window.INCIDENTS = [
  src:["PBS NewsHour","https://www.pbs.org/newshour/world/car-bomb-kills-russian-general-in-moscow"]},
 
 // ---------- Ukraine ----------
+{id:"kropyvnytskyi-family", date:"2026-12-16", place:"Kropyvnytskyi, Kirovohrad Oblast, Ukraine", lat:48.51, lon:32.26, cat:"strike", conflict:"ukraine", added:"2026-12-18T08:26:00Z",
+ title:"Russian overnight strike kills a family of three in Kropyvnytskyi",
+ what:"Three members of one family, including a child, were killed in a Russian overnight strike on Kropyvnytskyi. Across Ukraine Russian attacks killed 15 people and injured 58 that day; Russia launched 140 drones overnight, 75 of them jet-powered, along with Iskander-M/S-400 ballistic missiles.",
+ who:"Russian forces, according to Ukrainian officials.",
+ src:["Kyiv Independent","https://kyivindependent.com/russian-attacks-kill-15-injure-58-across-ukraine-over-past-day-as-entire-family-killed-in-kirovohrad-oblast-strike/"]},
 {id:"kyiv-1215", date:"2026-12-15", place:"Kyiv, Ukraine", lat:50.45, lon:30.52, cat:"strike", conflict:"ukraine",
  title:"Russian strikes kill at least seven in Kyiv",
  what:"Russian missiles and drones hit the capital days after both sides backed holiday truces.",
