@@ -10,6 +10,7 @@ const byK = Object.fromEntries(C.map(x => [x.id, x])), byI = Object.fromEntries(
 const byS = Object.fromEntries(S.map(x => [x.id, x]));
 const BY = {k: byK, i: byI, c: byC, e: byE, s: byS}, PRE = {k: "a-", i: "i-", c: "c-", e: "e-", s: "s-"};
 const $ = id => document.getElementById(id);
+const TITLE0 = document.title;
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ONE = {war:"War", civil:"Civil war", insurgency:"Insurgency", crime:"Gang and cartel violence", flashpoint:"Flashpoint", unrest:"Political unrest"};
 const LV = {4:"Major war",3:"High intensity",2:"Significant",1:"Tension or low-level"};
@@ -33,7 +34,12 @@ const icon = (k, x) => k === "s" ? tri(x.type) : k === "e" ? star : k === "k" ? 
 const titleOf = (k, x) => k === "k" ? x.name : k === "i" || k === "e" || k === "s" ? x.title : x.target;
 const safeId = v => /^[a-z0-9-]+$/.test(String(v)) ? String(v) : "invalid";
 const safeUrl = u => /^https:\/\/[^\s"'<>]+$/i.test(String(u || "")) ? String(u) : "";
-const href = (k, x) => "#" + PRE[k] + safeId(x.id);
+// Static mode (live site): each article has its own page, e.g. i/<id>/; <meta name="wt-root"> gives the path back to the site root.
+const ROOTM = document.querySelector('meta[name="wt-root"]'), STATIC = !!ROOTM, ROOT = STATIC ? ROOTM.content : "";
+const DIR = {k: "a", i: "i", c: "c", e: "e", s: "s"};
+const href = (k, x) => STATIC ? ROOT + DIR[k] + "/" + safeId(x.id) + "/" : "#" + PRE[k] + safeId(x.id);
+const tref = id => ROOT + "#t-" + safeId(id);
+const flyref = (view, k, id) => ROOT + "#" + view + "/" + k + ":" + safeId(id);
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const isAI = y => AI.has(y.id);
 const verified = y => y.conf === "official";
@@ -182,7 +188,7 @@ function brief(k, id) {
  if (k === "i") return `<h2>${esc(x.title)}</h2>
   <div class="meta"><span class="tag">${dm(x.cat)}${esc(ICAT[x.cat][0])}</span><span class="tag">${esc(fmt(x))}</span></div>
   <p class="mute">${esc(x.place)}${x.approx ? " (general area)" : ""}</p><p>${esc(x.what)}</p>${cta(k, x)}
-  ${x.conflict && byK[x.conflict] ? `<p class="mute" style="font-size:14px">Part of <a href="#a-${safeId(x.conflict)}">${esc(byK[x.conflict].name)}</a></p>` : ""}`;
+  ${x.conflict && byK[x.conflict] ? `<p class="mute" style="font-size:14px">Part of <a href="${href("k", {id: x.conflict})}">${esc(byK[x.conflict].name)}</a></p>` : ""}`;
  return `<h2>${esc(x.target)}</h2>
   <div class="meta">${isAI(x) ? `<span class="tag ai">AI-enabled</span>` : ""}<span class="tag">${sq(x.origin)}${esc(CYO[x.origin][0])}</span><span class="tag">${esc(CONF[x.conf])}</span><span class="tag">${esc(fmt(x))}</span></div>
   <p class="mute">${esc(x.place)}</p><p><strong>Suspected attacker.</strong> ${esc(x.attacker)}</p><p><strong>Impact.</strong> ${esc(x.impact)}</p>${cta(k, x)}`;
@@ -235,7 +241,7 @@ $("yr").textContent = Math.max(2026, new Date().getFullYear());
 const INTRO = `<button class="x" aria-label="Close panel" data-close>×</button><h2>Pick a pin</h2>
  <p>Circles are wars, insurgencies, flashpoints and unrest; bigger and redder means deadlier. Diamonds are dated incidents. Squares are cyberattacks, with a red outline where AI was used. Turn on <strong>Statecraft</strong> for triangles marking arms deals, sanctions, elections and diplomacy, with hatched countries where an election or summit is country-wide. <strong>Pulsing rings mark the ${newCount} newest events.</strong></p>
  <p>The map refreshes with new events, attacks and articles every two hours. Click a country to see how Washington, Moscow and Beijing each class it.</p>
- <p>Start with <a href="#a-ukraine">Russia–Ukraine</a>, <a href="#a-iran">the war with Iran</a> or <a href="#a-sudan">Sudan</a>.</p>`;
+ <p>Start with <a href="${href("k", {id: "ukraine"})}">Russia–Ukraine</a>, <a href="${href("k", {id: "iran"})}">the war with Iran</a> or <a href="${href("k", {id: "sudan"})}">Sudan</a>.</p>`;
 $("pn-map").innerHTML = INTRO;
 const panel = html => { const p = $("pn-map"); p.hidden = false; p.innerHTML = `<button class="x" aria-label="Close panel" data-close>×</button>` + html; p.scrollTop = 0; };
 document.addEventListener("click", e => { if (e.target.closest("[data-close]")) e.target.closest("aside").hidden = true; });
@@ -330,8 +336,8 @@ const TAGS = Object.keys(tagCount).sort((a, b) => tagCount[b] - tagCount[a] || a
 const dfmt = d => new Date(d + "T12:00:00").toLocaleDateString("en-GB", {day: "numeric", month: "short", year: "numeric"});
 
 // editorials, newest activity first
-$("eds").innerHTML = E.map(x => `<a class="card ed" href="#e-${safeId(x.id)}"><small>Editor's column · By ${esc(x.author)}<span class="date">${esc(dfmt(x.date))}</span></small><h3>${esc(x.title)}</h3><p>${esc(x.dek || x.body.split(/\n\s*\n/)[0])}</p></a>`).join("") + C.filter(c => c.level >= 3).sort((a, b) => lastK(b).localeCompare(lastK(a)) || b.level - a.level).map(c =>
- `<a class="card ed" href="#a-${safeId(c.id)}"><small>Supposition · ${esc(c.region)}<span class="date">${esc(dfmt(lastK(c)))}</span></small><h3>${esc(c.name)}</h3><p>${esc((OUT[c.id]?.[0] || c.summary).split(/(?<=\.)\s/)[0])}</p></a>`).join("");
+$("eds").innerHTML = E.map(x => `<a class="card ed" href="${href("e", {id: x.id})}"><small>Editor's column · By ${esc(x.author)}<span class="date">${esc(dfmt(x.date))}</span></small><h3>${esc(x.title)}</h3><p>${esc(x.dek || x.body.split(/\n\s*\n/)[0])}</p></a>`).join("") + C.filter(c => c.level >= 3).sort((a, b) => lastK(b).localeCompare(lastK(a)) || b.level - a.level).map(c =>
+ `<a class="card ed" href="${href("k", {id: c.id})}"><small>Supposition · ${esc(c.region)}<span class="date">${esc(dfmt(lastK(c)))}</span></small><h3>${esc(c.name)}</h3><p>${esc((OUT[c.id]?.[0] || c.summary).split(/(?<=\.)\s/)[0])}</p></a>`).join("");
 
 // article browser
 const AF = {kind: "all", cat: null, tags: new Set(), q: "", asc: false, n: 24, allTags: false};
@@ -370,9 +376,10 @@ document.addEventListener("click", e => {
  else if (t.dataset.atag) { const g = t.dataset.atag; AF.tags.has(g) ? AF.tags.delete(g) : AF.tags.add(g); AF.n = 24; renderArticles(); }
  else if ("moretags" in t.dataset) { AF.allTags = !AF.allTags; renderArticles(); }
  else if ("aclear" in t.dataset) { AF.cat = null; AF.tags.clear(); setQuery(""); }
+ else if (t.dataset.gotag && STATIC && /\/(a|i|c|e|s)\/[a-z0-9-]+\/?/.test(location.pathname)) { location.href = ROOT + "#tag=" + encodeURIComponent(t.dataset.gotag); }
  else if (t.dataset.gotag) { AF.kind = "all"; AF.cat = null; AF.tags = new Set([t.dataset.gotag]); document.querySelectorAll("[data-akind]").forEach(b => b.setAttribute("aria-pressed", b.dataset.akind === "all")); setQuery(""); location.hash = "articles"; route(); }
 });
-$("gs").onsubmit = e => { e.preventDefault(); AF.kind = "all"; AF.cat = null; AF.tags.clear(); document.querySelectorAll("[data-akind]").forEach(b => b.setAttribute("aria-pressed", b.dataset.akind === "all")); setQuery($("gq").value); if (location.hash !== "#articles") location.hash = "articles"; else route(); };
+$("gs").onsubmit = e => { e.preventDefault(); if (STATIC && /\/(a|i|c|e|s)\/[a-z0-9-]+\/?/.test(location.pathname)) { location.href = ROOT + "#q=" + encodeURIComponent($("gq").value.trim()); return; } AF.kind = "all"; AF.cat = null; AF.tags.clear(); document.querySelectorAll("[data-akind]").forEach(b => b.setAttribute("aria-pressed", b.dataset.akind === "all")); setQuery($("gq").value); if (location.hash !== "#articles") location.hash = "articles"; else route(); };
 renderArticles();
 function renderRegions() {
  const q = $("qk").value.trim().toLowerCase();
@@ -400,7 +407,7 @@ const cyVis = () => Y.filter(y => cyOrig.has(y.origin) && (cyMode === "all" || (
 function cyRender() {
  const q = $("qc").value.trim().toLowerCase();
  const rows = cyVis().filter(y => !q || [y.target, y.place, y.sector, y.attacker, y.method].join(" ").toLowerCase().includes(q));
- $("cylog").innerHTML = rows.map(y => `<li><a href="#c-${safeId(y.id)}">${sq(y.origin)}<span>${esc(y.target)}<small>${esc(fmt(y))} · ${esc(y.place)}${isAI(y) ? " · AI-enabled" : ""}</small></span></a></li>`).join("") || "<li>No attacks match these filters.</li>";
+ $("cylog").innerHTML = rows.map(y => `<li><a href="${href("c", {id: y.id})}">${sq(y.origin)}<span>${esc(y.target)}<small>${esc(fmt(y))} · ${esc(y.place)}${isAI(y) ? " · AI-enabled" : ""}</small></span></a></li>`).join("") || "<li>No attacks match these filters.</li>";
  cyMap?.set({c: cyVis(), sel: cySel});
 }
 document.querySelectorAll("[data-cf]").forEach(b => b.onclick = () => { cyMode = b.dataset.cf; document.querySelectorAll("[data-cf]").forEach(x => x.setAttribute("aria-pressed", x.dataset.cf === cyMode)); cyRender(); });
@@ -421,9 +428,9 @@ cyRender();
 let connMap = null, curThread = TH[0]?.id;
 const G = window.GRAND;
 $("grand").innerHTML = `<span class="label op">Supposition</span><h1 style="margin:6px 0 12px">${esc(G.title)}</h1><p class="mute" style="font-size:20px;line-height:1.45">${esc(G.dek)}</p>${G.body.map((p, n) => `<p${n ? "" : ' class="first"'}>${esc(p)}</p>`).join("")}`;
-$("grand-side").innerHTML = `<h3>The nine threads</h3><ul class="links">${TH.map(t => `<li><a href="#t-${safeId(t.id)}"><span>${esc(t.title)}<small>${esc(TCONF[t.conf])}</small></span></a></li>`).join("")}</ul>`;
+$("grand-side").innerHTML = `<h3>The nine threads</h3><ul class="links">${TH.map(t => `<li><a href="${tref(t.id)}"><span>${esc(t.title)}<small>${esc(TCONF[t.conf])}</small></span></a></li>`).join("")}</ul>`;
 $("tabs").innerHTML = TH.map(t => `<button data-th="${esc(t.id)}" aria-pressed="false">${esc(t.title)}</button>`).join("");
-$("thread-cards").innerHTML = TH.map(t => `<a class="card" href="#t-${safeId(t.id)}"><small><span class="tag conf-${t.conf}">${esc(TCONF[t.conf])}</span>&nbsp; ${t.items.length} linked pins</small><h3>${esc(t.title)}</h3><p>${esc(t.thesis)}</p></a>`).join("");
+$("thread-cards").innerHTML = TH.map(t => `<a class="card" href="${tref(t.id)}"><small><span class="tag conf-${t.conf}">${esc(TCONF[t.conf])}</span>&nbsp; ${t.items.length} linked pins</small><h3>${esc(t.title)}</h3><p>${esc(t.thesis)}</p></a>`).join("");
 $("h-thr").textContent = "Every thread, with our confidence";
 document.querySelectorAll("[data-th]").forEach(b => b.onclick = () => { location.hash = "t-" + b.dataset.th; });
 const itemsOf = t => t.items.map(([k, id, note]) => [k, BY[k][id], note]).filter(r => r[1]);
@@ -457,12 +464,12 @@ function threadsBox(keys) {
  const seen = new Map();
  keys.forEach(key => (inThreads[key] || []).forEach(([t]) => seen.set(t.id, t)));
  if (!seen.size) return "";
- return `<div class="box"><h3>Connected threads</h3><ul class="links">${[...seen.values()].map(t => `<li><a href="#t-${safeId(t.id)}"><span>${esc(t.title)}<small>${esc(TCONF[t.conf])}</small></span></a></li>`).join("")}</ul></div>`;
+ return `<div class="box"><h3>Connected threads</h3><ul class="links">${[...seen.values()].map(t => `<li><a href="${tref(t.id)}"><span>${esc(t.title)}<small>${esc(TCONF[t.conf])}</small></span></a></li>`).join("")}</ul></div>`;
 }
 const bgBlock = x => Array.isArray(x.bg) && x.bg.length ? `<h2>Background: the people and organisations involved</h2><span class="label">Report</span>${x.bg.map(b => `<p><strong>${esc(b[0])}.</strong> ${esc(b[1])}</p>`).join("")}` : "";
 const src = x => (x.single ? `<p class="src"><strong>One side's account:</strong> so far this has been reported only by one party to the events or outlets aligned with it, and has not been independently confirmed. It is included so readers can weigh it for themselves.</p>` : "") + (x.src ? `<p class="src">Main source: ${esc(x.src[0])}.${Array.isArray(x.also) && x.also.length ? ` Also drawn on: ${esc(x.also.join(", "))}.` : ""} Reporting up to 17 December 2026.</p>` : "");
 const tagRow = id => { const a = ART[id]; return a ? `<div class="tagrow" aria-label="Tags">${a.tags.map(t => `<button data-gotag="${esc(t)}">${esc(t)}</button>`).join("")}</div>` : ""; };
-const shell = (back, main, side, id) => `<a class="back" href="${back[0]}">← ${esc(back[1])}</a><div class="art"><article class="body">${main.replace("<!--tags-->", tagRow(id))}</article><div class="side">${side}</div></div>`;
+const shell = (back, main, side, id) => `<a class="back" href="${ROOT + back[0]}">← ${esc(back[1])}</a><div class="art"><article class="body">${main.replace("<!--tags-->", tagRow(id))}</article><div class="side">${side}</div></div>`;
 const md = t => esc(t).split(/\n\s*\n/).map(b => {
  b = b.trim()
   .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\*(.+?)\*/g, "<em>$1</em>")
@@ -494,12 +501,12 @@ function artConflict(c) {
   ${inc.length ? `<h2>Incidents on the map</h2>${list(inc.map(i => ["i", i]))}` : ""}
   <p class="src">Compiled from Al Jazeera, Reuters, CGTN, CFR, International Crisis Group, ACLED and UN agencies. Reporting up to 17 December 2026.</p>`;
  const side = `<div class="globe" id="gl" data-cap="&lt;p&gt;Highlighted: countries directly involved.&lt;/p&gt;"></div>${threadsBox(["k:" + c.id, ...inc.map(i => "i:" + i.id)])}
-  <div class="box"><h3>Map it</h3><p style="font-size:15px">See this conflict among all the others.</p><a class="cta" href="#map" data-fly="k:${esc(c.id)}">Open on the map</a></div>`;
+  <div class="box"><h3>Map it</h3><p style="font-size:15px">See this conflict among all the others.</p><a class="cta" href="${flyref("map", "k", c.id)}">Open on the map</a></div>`;
  return [shell(["#map", "Conflict map"], main, side, "k:" + c.id), c, c.countries];
 }
 function artIncident(i) {
  const c = byK[i.conflict], sib = c ? I.filter(x => x.conflict === c.id && x.id !== i.id).slice(0, 6) : [];
- const main = `<div class="kicker"><span class="tag">${dm(i.cat)}${esc(ICAT[i.cat][0])}</span>${esc(fmt(i))}${c ? ` · <a href="#a-${safeId(c.id)}">${esc(c.name)}</a>` : ""}</div>
+ const main = `<div class="kicker"><span class="tag">${dm(i.cat)}${esc(ICAT[i.cat][0])}</span>${esc(fmt(i))}${c ? ` · <a href="${href("k", {id: c.id})}">${esc(c.name)}</a>` : ""}</div>
   <h1>${esc(i.title)}</h1><p class="dek">${esc(i.place)}${i.approx ? " (the pin marks the general area)" : ""}</p><!--tags-->
   <span class="label">Report</span><p>${esc(i.what)}</p>
   <h2>${i.cat === "provocation" ? "Who acted" : "Attribution and suspected motive"}</h2><p>${esc(i.who)}</p>
@@ -509,7 +516,7 @@ function artIncident(i) {
   ${c && OUT[c.id] ? `<div class="sup"><span class="label op">Supposition</span><h2>Why it matters</h2><p>This incident belongs to ${esc(c.name)}. ${esc(OUT[c.id][0])}</p>${(inThreads["i:" + i.id] || []).map(([t, note]) => `<p class="sig">In our thread "${esc(t.title)}" we read it as: ${esc(note)}. ${esc(t.thesis)}</p>`).join("")}</div>`
    : (inThreads["i:" + i.id] || []).length ? `<div class="sup"><span class="label op">Supposition</span><h2>Why it matters</h2>${inThreads["i:" + i.id].map(([t, note]) => `<p>${esc(t.thesis)}</p><p class="sig">From our thread "${esc(t.title)}": ${esc(note)}.</p>`).join("")}</div>` : ""}
   ${sib.length ? `<h2>More from this conflict</h2>${list(sib.map(x => ["i", x]))}` : ""}${src(i)}`;
- const side = `<div class="globe" id="gl" data-cap="&lt;p&gt;${esc(esc(i.place))}&lt;/p&gt;"></div>${threadsBox(["i:" + i.id])}<div class="box"><h3>Map it</h3><a class="cta" href="#map" data-fly="i:${esc(i.id)}">Open on the map</a></div>`;
+ const side = `<div class="globe" id="gl" data-cap="&lt;p&gt;${esc(esc(i.place))}&lt;/p&gt;"></div>${threadsBox(["i:" + i.id])}<div class="box"><h3>Map it</h3><a class="cta" href="${flyref("map", "i", i.id)}">Open on the map</a></div>`;
  return [shell(["#map", "Conflict map"], main, side, "i:" + i.id), i, []];
 }
 function artCyber(y) {
@@ -525,14 +532,14 @@ function artCyber(y) {
   ${bgBlock(y)}
   ${y.geo || inThreads["c:" + y.id] ? `<div class="sup"><span class="label op">Supposition</span><h2>What it means</h2>${y.geo ? `<p>${esc(y.geo)}</p>` : ""}${(inThreads["c:" + y.id] || []).map(([t, note]) => `<p class="sig">In our thread "${esc(t.title)}" we read it as: ${esc(note)}. ${esc(t.thesis)}</p>`).join("")}</div>` : ""}
   ${rel.length ? `<h2>Related attacks</h2>${list(rel.map(x => ["c", x]))}` : ""}${src(y)}`;
- const side = `<div class="globe" id="gl" data-cap="&lt;p&gt;${esc(esc(y.place))}&lt;/p&gt;"></div>${threadsBox(["c:" + y.id])}<div class="box"><h3>Map it</h3><a class="cta" href="#cyber" data-fly="c:${esc(y.id)}">Open on the cyber map</a></div>`;
+ const side = `<div class="globe" id="gl" data-cap="&lt;p&gt;${esc(esc(y.place))}&lt;/p&gt;"></div>${threadsBox(["c:" + y.id])}<div class="box"><h3>Map it</h3><a class="cta" href="${flyref("cyber", "c", y.id)}">Open on the cyber map</a></div>`;
  return [shell(["#cyber", "Cyber and AI threats"], main, side, "c:" + y.id), y, []];
 }
 
 function artStatecraft(x) {
  const c = byK[x.conflict], rel = (x.rel || []).map(([k, id]) => [k, BY[k]?.[id]]).filter(r => r[1]);
  const same = S.filter(y => y.id !== x.id && (y.type === x.type || (x.conflict && y.conflict === x.conflict))).slice(0, 6);
- const main = `<div class="kicker"><span class="tag">${tri(x.type)}${esc(SCT[x.type][0])}</span>${esc(fmt(x))}${c ? ` · <a href="#a-${safeId(c.id)}">${esc(c.name)}</a>` : ""}</div>
+ const main = `<div class="kicker"><span class="tag">${tri(x.type)}${esc(SCT[x.type][0])}</span>${esc(fmt(x))}${c ? ` · <a href="${href("k", {id: c.id})}">${esc(c.name)}</a>` : ""}</div>
   <h1>${esc(x.title)}</h1><p class="dek">${esc(x.place)}</p><!--tags-->
   <span class="label">Report</span><p>${esc(x.what)}</p>
   <h2>Who is involved</h2><p>${esc(x.who)}</p>
@@ -542,7 +549,7 @@ function artStatecraft(x) {
   ${x.why || (c && OUT[c.id]) ? `<div class="sup"><span class="label op">Supposition</span><h2>Why it matters</h2>${x.why ? `<p>${esc(x.why)}</p>` : ""}${c && OUT[c.id] ? `<p class="sig">On ${esc(c.name)}: ${esc(OUT[c.id][0])}</p>` : ""}</div>` : ""}
   ${rel.length ? `<h2>Related on the map</h2>${list(rel)}` : ""}
   ${same.length ? `<h2>More statecraft</h2>${list(same.map(y => ["s", y]))}` : ""}${src(x)}`;
- const side = `<div class="globe" id="gl" data-cap="&lt;p&gt;${esc(esc(x.place))}&lt;/p&gt;"></div>${threadsBox(["s:" + x.id])}<div class="box"><h3>Map it</h3><a class="cta" href="#map" data-fly="s:${esc(x.id)}">Open on the map</a></div>`;
+ const side = `<div class="globe" id="gl" data-cap="&lt;p&gt;${esc(esc(x.place))}&lt;/p&gt;"></div>${threadsBox(["s:" + x.id])}<div class="box"><h3>Map it</h3><a class="cta" href="${flyref("map", "s", x.id)}">Open on the map</a></div>`;
  return [shell(["#map", "Front page"], main, side, "s:" + x.id), x, x.countries || []];
 }
 
@@ -555,8 +562,13 @@ function show(v) {
  if (FEATS) { if (v === "map" && !homeMap) initHome(); if (v === "cyber" && !cyMap) initCyber(); if (v === "connections" && !connMap) initConn(); }
 }
 function route() {
- const h = location.hash.slice(1) || "map", prev = cur;
- let m;
+ let h = location.hash.slice(1), m;
+ const prev = cur, pm = STATIC && location.pathname.match(/\/(a|i|c|e|s)\/([a-z0-9-]+)\/?(index\.html)?$/);
+ if (pm && h && !/^[aices]-/.test(h)) { location.href = ROOT + "#" + h; return; }
+ if (pm && !h) h = pm[1] + "-" + pm[2];
+ if (!h) h = "map";
+ if ((m = h.match(/^(tag|q)=(.*)$/))) { const v = decodeURIComponent(m[2]); AF.kind = "all"; AF.cat = null; AF.tags = m[1] === "tag" ? new Set([v]) : new Set(); document.querySelectorAll("[data-akind]").forEach(b => b.setAttribute("aria-pressed", b.dataset.akind === "all")); setQuery(m[1] === "q" ? v : ""); history.replaceState(null, "", "#articles"); h = "articles"; }
+ if ((m = h.match(/^(map|cyber)\/([kices]):([a-z0-9-]+)$/))) { flyNext = [m[2], m[3]]; h = m[1]; }
  if (VIEWS.includes(h) && h !== "article") { show(h); cur = h; }
  else if ((m = h.match(/^(a|i|c|e|s)-(.+)$/)) && BY[{a: "k", i: "i", c: "c", e: "e", s: "s"}[m[1]]][m[2]]) {
   const k = {a: "k", i: "i", c: "c", e: "e", s: "s"}[m[1]], x = BY[k][m[2]];
@@ -569,12 +581,12 @@ function route() {
  else if ((m = h.match(/^t-(.+)$/))) { show("connections"); showThread(m[1], true); cur = "connections"; }
  else if (byK[h]) { location.replace("#a-" + h); return; }
  else { show("map"); cur = "map"; }
- if (!/^[aices]-/.test(h)) document.title = "WorldTracker";
+ if (!/^[aices]-/.test(h)) document.title = TITLE0;
  if (h === "articles") {}
  else if (h.startsWith("t-")) setTimeout(() => $("tabs").scrollIntoView({behavior: prev === "connections" && !reduced() ? "smooth" : "auto"}), 30);
  else if (cur !== prev) scrollTo(0, 0);
  if (cur === "connections" && !h.startsWith("t-")) showThread(curThread, true);
- if (flyNext) {
+ if (flyNext && ((cur === "map" && homeMap) || (cur === "cyber" && cyMap))) {
   const [k, id] = flyNext, x = BY[k][id]; flyNext = null;
   if (cur === "map" && homeMap) { if (k === "c" || k === "s") { layers.add(k); $("ly-" + k).setAttribute("aria-pressed", true); } homeSel = k + ":" + id; panel(brief(k, id)); homeData(); homeMap.fly(x, k === "k" ? 3 : 4); setTimeout(() => $("mb-map").scrollIntoView({block: "center"}), 50); }
   if (cur === "cyber" && cyMap) { cySel = "c:" + id; $("pn-cyber").innerHTML = brief("c", id); cyMap.set({sel: cySel}); cyMap.fly(x, 4); setTimeout(() => $("mb-cyber").scrollIntoView({block: "center"}), 50); }
@@ -584,7 +596,7 @@ document.addEventListener("click", e => { const a = e.target.closest("[data-fly]
 addEventListener("hashchange", route);
 route();
 
-fetch("countries-50m.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(topo => {
+fetch(ROOT + "countries-50m.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(topo => {
  FEATS = topojson.feature(topo, topo.objects.countries).features.filter(f => f.properties.name !== "Antarctica");
  pending.splice(0).forEach(f => f());
  route();
