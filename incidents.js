@@ -150,6 +150,12 @@ window.INCIDENTS = [
  src:["PBS NewsHour","https://www.pbs.org/newshour/world/car-bomb-kills-russian-general-in-moscow"]},
 
 // ---------- Ukraine ----------
+{id:"kerch-bridge-1218", date:"2026-12-18", place:"Kerch Bridge, Crimea", lat:45.31, lon:36.51, cat:"strike", conflict:"ukraine", added:"2026-12-18T10:26:00Z",
+ title:"Ukraine strikes the Kerch Bridge again, Russian-installed official says",
+ what:"Sergei Aksyonov, the Russian-appointed head of Crimea, said the Kerch Bridge linking the peninsula to Russia came under another air attack early on 18 December. Emergency services were working at the scene and traffic was suspended; he did not describe any damage. The bridge was also attacked with missiles and drones last month.",
+ who:"Ukraine, according to the Russian-installed authorities. Ukrainian officials made no immediate comment.",
+ views:[["Russian-installed authorities","Describe the attack as Ukrainian aggression against civilian infrastructure."],["Ukraine","Has previously called the bridge a legitimate military target, as the main supply route for Russian forces in Crimea and southern Ukraine."]],
+ src:["Click2Houston (AP)","https://www.click2houston.com/news/world/2026/12/18/ukraine-strikes-the-kerch-bridge-in-crimea-again-a-russia-appointed-official-says/"]},
 {id:"kropyvnytskyi-family", date:"2026-12-16", place:"Kropyvnytskyi, Kirovohrad Oblast, Ukraine", lat:48.51, lon:32.26, cat:"strike", conflict:"ukraine", added:"2026-12-18T08:26:00Z",
  title:"Russian overnight strike kills a family of three in Kropyvnytskyi",
  what:"Three members of one family, including a child, were killed in a Russian overnight strike on Kropyvnytskyi. Across Ukraine Russian attacks killed 15 people and injured 58 that day; Russia launched 140 drones overnight, 75 of them jet-powered, along with Iskander-M/S-400 ballistic missiles.",
