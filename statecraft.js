@@ -5,6 +5,14 @@
 // Elections shade their countries; set shade:true on a diplomacy item only when it is genuinely country-wide.
 // Optional: conflict:<conflict id>, rel:[["i"|"c"|"k", id]], bg, also, single, added (ISO).
 window.STATECRAFT = [
+{id:"berlin-hormuz-talks", type:"diplomacy", date:"2026-12-18", place:"Berlin, Germany", lat:52.52, lon:13.40, countries:["276","250","826","380","818","586","682","792"], conflict:"iran", added:"2026-12-19T12:26:00Z",
+ title:"Eight foreign ministers meet in Berlin on Hormuz and Red Sea shipping",
+ what:"Foreign ministers of Germany (host), France, Britain, Italy, Egypt, Pakistan, Saudi Arabia and Turkey called for safe and unimpeded navigation through the Strait of Hormuz and the Bab al-Mandeb. German Foreign Minister Johann Wadephul said the group would seek diplomatic channels with Iran. It plans to meet again in Egypt in early 2027.",
+ who:"Germany, France, UK, Italy, Egypt, Pakistan, Saudi Arabia, Turkey.",
+ value:"No commitments of forces or money were announced.",
+ views:[["Berlin group","Freedom of navigation must be restored through diplomacy, including with Tehran."]],
+ why:"The mix matters more than the statement: European capitals sitting with Pakistan, Egypt, Saudi Arabia and Turkey suggests a bid for a mediation track separate from Washington's blockade.",
+ src:["Gulf News","https://gulfnews.com/world/mena/middle-east-war-us-tightens-sanctions-on-iran-as-houthis-target-saudi-energy-facilities-1.500789300"]},
 {id:"eu-22nd-package", type:"sanctions", date:"2026-12-14", place:"Brussels, Belgium (EU Council)", lat:50.84, lon:4.38, countries:["643"], conflict:"ukraine",
  title:"EU endorses its 22nd sanctions package against Russia",
  what:"EU foreign ministers politically endorsed the 22nd package of sanctions on Russia on 14 December, after ambassadors agreed it on 11 December; formal adoption was set by written procedure with a 17 December deadline. It targets Russian banks, the use of crypto to evade sanctions (notably via Kyrgyzstan), visas for former combatants and Russian participation in sport. Once in force, all EU Russia sanctions would be renewed every three years instead of every six months.",
