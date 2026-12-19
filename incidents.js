@@ -516,6 +516,11 @@ window.INCIDENTS = [
  views:[["Beijing's account","Politicised interference that violates market rules and the rights of Chinese companies."],["The Hague's account","Needed to keep critical chip technology and supply in Europe."]],
  src:["Al Jazeera","https://www.aljazeera.com/amp/news/2025/10/14/why-has-dutch-government-taken-control-of-china-owned-chipmaker-nexperia"]},
 // ---------- Added 17 Dec 2026: gap-filling sweep ----------
+{id:"kharkiv-daytime-1216", date:"2026-12-16", place:"Kharkiv, Ukraine", lat:49.99, lon:36.23, cat:"strike", conflict:"ukraine", added:"2026-12-19T00:26:00Z",
+ title:"Daytime missile and drone strikes on Kharkiv kill at least four",
+ what:"Russia hit Kharkiv with missiles and drones during the day, striking five districts. Several missiles hit a manufacturing site in Kyivskyi district. Residential buildings were damaged in Industrialnyi and Saltivka. At least four people were killed and 28 injured, including a child, and some were trapped under rubble. The city had 12 air raid alerts by 5 pm.",
+ who:"Russian forces, according to Ukrainian officials. Governor Oleh Syniehubov gave the casualty figures. No Russian statement on the strike was reported.",
+ src:["Kyiv Independent","https://kyivindependent.com/russia-launches-daytime-missile-drone-attacks-on-kharkiv-killing-at-least-2-injuring-over-20/"]},
 {id:"odesa-carbomb", date:"2026-12-16", place:"Odesa, Ukraine", lat:46.48, lon:30.72, cat:"sabotage", conflict:"ukraine",
  title:"Car bomb explodes in Odesa as police foil two contract killings",
  what:"A car bomb detonated in Odesa, injuring the driver. The same day Ukrainian police said they had disrupted contract-killing plots in Kyiv and Odesa, a day after the SBU warned of Russian assassination tactics.",
