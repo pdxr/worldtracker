@@ -5,6 +5,14 @@
 // Elections shade their countries; set shade:true on a diplomacy item only when it is genuinely country-wide.
 // Optional: conflict:<conflict id>, rel:[["i"|"c"|"k", id]], bg, also, single, added (ISO).
 window.STATECRAFT = [
+{id:"unsc-unifil-exit", type:"diplomacy", date:"2026-12-18", place:"UN Security Council, New York", lat:40.75, lon:-73.97, countries:["422"], conflict:"lebanon", added:"2026-12-20T02:26:00Z",
+ title:"UN Security Council sets terms for UNIFIL's withdrawal from southern Lebanon",
+ what:"The Security Council adopted a resolution on arrangements for UN peacekeepers leaving southern Lebanon. It lets UNIFIL keep some duties during its 2027 withdrawal, including helping clear mines and passing messages between the Israeli and Lebanese militaries.",
+ who:"UN Security Council; Lebanon; Israel; UNIFIL.",
+ value:"No troop or funding figures were given in the reporting.",
+ views:[["Lebanon","Prime Minister Nawaf Salam said it would help prevent a security vacuum in the south, but regretted it did not secure a permanent ceasefire."],["Hezbollah","The resolution fails to demand an end to Israeli attacks or the withdrawal of Israeli troops."]],
+ why:"With UNIFIL leaving and Israel having pulled out of only one town under the June deal, the south loses its last neutral buffer just as strikes continue.",
+ src:["Al Jazeera","https://aljazeera.com/news/2026/12/19/two-killed-by-israeli-strike-on-southern-lebanon-as-un-peacekeepers-to-exit"]},
 {id:"berlin-hormuz-talks", type:"diplomacy", date:"2026-12-18", place:"Berlin, Germany", lat:52.52, lon:13.40, countries:["276","250","826","380","818","586","682","792"], conflict:"iran", added:"2026-12-19T12:26:00Z",
  title:"Eight foreign ministers meet in Berlin on Hormuz and Red Sea shipping",
  what:"Foreign ministers of Germany (host), France, Britain, Italy, Egypt, Pakistan, Saudi Arabia and Turkey called for safe and unimpeded navigation through the Strait of Hormuz and the Bab al-Mandeb. German Foreign Minister Johann Wadephul said the group would seek diplomatic channels with Iran. It plans to meet again in Egypt in early 2027.",
