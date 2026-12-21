@@ -4,14 +4,16 @@
 // views: competing explanations or framings, each with who holds it
 window.INCIDENTS = [
 // ---------- Europe: sabotage and suspected sabotage ----------
-{id:"baric", date:"2026-12-12", place:"Barič, near Belgrade, Serbia", lat:44.65, lon:20.26, cat:"sabotage", conflict:"ukraine",
+{id:"baric", date:"2026-12-12", place:"Barič, near Belgrade, Serbia", lat:44.65, lon:20.26, cat:"sabotage", conflict:"ukraine", updated:"2026-12-21T18:26:00Z",
  title:"Explosions destroy Prva Iskra explosives factory",
- what:"A chain of blasts tore through the state-owned Prva Iskra-Namenska plant, which makes explosives for defence and mining. At least 14 people were killed, including a firefighter, more than 1,700 were injured and thousands were evacuated. Smaller explosions kept investigators out for days, and Serbia declared three days of mourning.",
+ what:"A chain of blasts tore through the state-owned Prva Iskra-Namenska plant, which makes explosives for defence and mining. At least 14 people were killed, including a firefighter, more than 1,700 were injured and thousands were evacuated. Smaller explosions kept investigators out for days, and Serbia declared three days of mourning. On 19 Dec the New York Times reported that US officials and an allied intelligence official judge the blast deliberate sabotage by Russia's military intelligence service, the GRU; no evidence was made public. Serbia has not named a cause, and European investigators were due to arrive.",
  who:"Cause unknown. Caretaker defence minister Bratislav Gasic said sabotage has not been ruled out; the acting president convened the National Security Council and tightened security at defence sites.",
  views:[
   ["Sabotage hypothesis","Serbian-made ammunition has reached Ukraine through third countries, and in June 2025 Russia's foreign intelligence service (SVR) publicly accused Serbian makers of supplying Kyiv via Bulgaria and the Czech Republic. That gives a possible motive, and the blast follows a run of fires at European arms plants in 2026."],
-  ["Against a Russian link","Al Jazeera reports no evidence tying Russia to the blast, and Belgrade is one of Moscow's closest partners in Europe. Officials urged people not to speculate."],
+  ["US assessment","US and allied officials, speaking anonymously to the New York Times, attribute the blasts to the GRU. A GRU officer expelled from Bulgaria in 2021 over arms-depot explosions was recently posted to Russia's embassy in Belgrade as a deputy military attaché, Ukrainian and Bosnian media note."],
+  ["Against a Russian link","Russia has not responded to the report, and Belgrade has not endorsed it. Earlier, Al Jazeera reported no public evidence tying Russia to the blast, and Belgrade is one of Moscow's closest partners in Europe. Officials urged people not to speculate."],
   ["Accident hypothesis","The plant had deadly accidents in 1996 and 2006, and Serbia's arms industry has run at full capacity since 2022."]],
+ also:["Kyiv Independent","The Moscow Times","France 24"],
  src:["Al Jazeera","https://www.aljazeera.com/news/2026/12/14/serbia-blast-is-latest-at-a-european-arms-factory-whats-going-on"]},
 {id:"leipzig", date:"2026-08-15", dateText:"Aug 2026", place:"Leipzig/Halle Airport, Germany", lat:51.42, lon:12.24, cat:"sabotage", conflict:"nato-russia",
  title:"Foiled plot to blow up cargo planes",
