@@ -647,14 +647,15 @@ window.CYBER = [
  geo:"",
  src:["SITG Consulting","https://www.sitg-consulting.com/post/cyber-incidents-top-40-9-december-2026"]},
 // ---------- added by scheduled update 18 Dec 2026 ----------
-{id:"us-iis-wave", date:"2026-12-13", dateText:"Dec 2026", place:"US federal, state and local agencies (pinned at Washington)", lat:38.9, lon:-77.03, approx:true, added:"2026-12-18T00:27:00Z",
- target:"About 80 US government organisations, including NASA, the Patent Office, the Energy Department, federal courts and the National Park Service",
+{id:"us-iis-wave", date:"2026-12-13", dateText:"Dec 2026", place:"US federal, state and local agencies (pinned at Washington)", lat:38.9, lon:-77.03, approx:true, added:"2026-12-18T00:27:00Z", updated:"2026-12-22T02:26:00Z",
+ target:"About 80 US government organisations, including NASA, the Justice and State Departments, the Patent Office, the Energy Department, federal courts and the National Park Service",
  sector:"Government", origin:"unknown", conf:"unattributed",
  attacker:"Not identified. Researchers say Chinese-language material found does not confirm a link to China or its government.",
  method:"Exploitation of CVE-2026-142748, a remote-code-execution flaw in Microsoft IIS and ASP.NET, patched on 8 Dec and added to CISA's exploited list on 9 Dec. SOCRadar assessed with low to moderate confidence that an AI agent helped drive the campaign, citing numbered task 'intents' and rapidly rewritten scripts.",
  scale:"Reuters identified about 80 organisations; researchers estimate more than 300 potential victims. One staging server logged 83 hosts across 65 organisations.",
- impact:"The Patent Office confirmed a 'deliberate intrusion' with very limited impact; the National Park Service reset staff email passwords; Kentucky isolated a server. Data reviewed by Reuters suggested NASA credentials and mailbox files were taken, which NASA has not confirmed.",
+ impact:"The Patent Office confirmed a 'deliberate intrusion' with very limited impact; the National Park Service reset staff email passwords; Kentucky isolated a server. Data reviewed by Reuters suggested NASA credentials and mailbox files were taken, which NASA has not confirmed. On 16 Dec the Justice Department said it was investigating a breach of a legacy emergency-notification system, taken offline; attacker logs exposed from the ARTEX AI framework suggest access to staff phone numbers and texts, and a source told Forbes data on federal law enforcement personnel was taken. On 18 Dec Reuters reported the State Department had pulled some systems offline after a 'potential security incident', which it linked to its IIS patching.",
  money:"Not quantified; incident response and patching across hundreds of agencies.",
  geo:"Comes days after the reported Cyber Command breach and the wave of AI-assisted attacks on US unemployment systems, adding to evidence that AI agents let attackers exploit a newly patched flaw across government at scale before defenders catch up.",
+ also:["BleepingComputer","Reuters","Forbes"],
  src:["Science Times (citing Reuters, SOCRadar, Hudson Rock)","https://www.sciencetimes.com/articles/63052/20261215/nasa-nearly-80-us-government-agencies-targeted-new-ai-powered-hacking-wave.htm"]}
 ];
