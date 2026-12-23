@@ -467,7 +467,19 @@ function threadsBox(keys) {
  return `<div class="box"><h3>Connected threads</h3><ul class="links">${[...seen.values()].map(t => `<li><a href="${tref(t.id)}"><span>${esc(t.title)}<small>${esc(TCONF[t.conf])}</small></span></a></li>`).join("")}</ul></div>`;
 }
 const bgBlock = x => Array.isArray(x.bg) && x.bg.length ? `<h2>Background: the people and organisations involved</h2><span class="label">Report</span>${x.bg.map(b => `<p><strong>${esc(b[0])}.</strong> ${esc(b[1])}</p>`).join("")}` : "";
-const src = x => (x.single ? `<p class="src"><strong>One side's account:</strong> so far this has been reported only by one party to the events or outlets aligned with it, and has not been independently confirmed. It is included so readers can weigh it for themselves.</p>` : "") + (x.src ? `<p class="src">Main source: ${esc(x.src[0])}.${Array.isArray(x.also) && x.also.length ? ` Also drawn on: ${esc(x.also.join(", "))}.` : ""} Reporting up to 17 December 2026.</p>` : "");
+// "What came before": earlier events that may bear on this one. Entries are [kind, id, why, conf]
+// linking to an item on the site, or [null, "date", text, conf] for an earlier event not posted on its own.
+// conf: "established" (sources link them) or "possible" (our reading; labelled as such).
+const beforeBlock = x => {
+ if (!Array.isArray(x.before) || !x.before.length) return "";
+ const rows = x.before.map(([k, id, why, conf]) => {
+  const tag = conf === "established" ? `<small class="bconf est">Link reported by sources</small>` : `<small class="bconf">Possible link: our reading</small>`;
+  if (k) { const y = BY[k]?.[id]; if (!y) return ""; return `<li><a href="${href(k, y)}">${esc(titleOf(k, y))}</a> <span class="bdate">${esc(fmt(y))}</span><br>${esc(why)} ${tag}</li>`; }
+  return `<li><b>${esc(id)}.</b> ${esc(why)} ${tag}</li>`;
+ }).join("");
+ return rows ? `<h2>What came before</h2><span class="label">Context</span><ul class="before">${rows}</ul>` : "";
+};
+const src = x => (x.single ? `<p class="src"><strong>One side's account:</strong> so far this has been reported only by one party to the events or outlets aligned with it, and has not been independently confirmed. It is included so readers can weigh it for themselves.</p>` : "") + (x.src ? `<p class="src">Main source: ${esc(x.src[0])}.${Array.isArray(x.also) && x.also.length ? ` Also drawn on: ${esc(x.also.join(", "))}.` : ""} Reporting up to ${esc(new Date(x.updated || x.added || SITE.updated).toLocaleDateString("en-GB", {day:"numeric", month:"long", year:"numeric"}))}.</p>` : "");
 const tagRow = id => { const a = ART[id]; return a ? `<div class="tagrow" aria-label="Tags">${a.tags.map(t => `<button data-gotag="${esc(t)}">${esc(t)}</button>`).join("")}</div>` : ""; };
 const shell = (back, main, side, id) => `<a class="back" href="${ROOT + back[0]}">← ${esc(back[1])}</a><div class="art"><article class="body">${main.replace("<!--tags-->", tagRow(id))}</article><div class="side">${side}</div></div>`;
 const md = t => esc(t).split(/\n\s*\n/).map(b => {
@@ -512,7 +524,7 @@ function artIncident(i) {
   <h2>${i.cat === "provocation" ? "Who acted" : "Attribution and suspected motive"}</h2><p>${esc(i.who)}</p>
   ${i.by ? `<p><strong>Protested by:</strong> ${esc(i.by)}</p>` : ""}
   ${i.views?.length ? `<h2>Competing accounts</h2><span class="label">Perspectives</span><div class="pov">${i.views.map(v => `<div><b>${esc(v[0])}</b>${esc(v[1])}</div>`).join("")}</div>` : ""}
-  ${bgBlock(i)}
+  ${beforeBlock(i)}${bgBlock(i)}
   ${c && OUT[c.id] ? `<div class="sup"><span class="label op">Supposition</span><h2>Why it matters</h2><p>This incident belongs to ${esc(c.name)}. ${esc(OUT[c.id][0])}</p>${(inThreads["i:" + i.id] || []).map(([t, note]) => `<p class="sig">In our thread "${esc(t.title)}" we read it as: ${esc(note)}. ${esc(t.thesis)}</p>`).join("")}</div>`
    : (inThreads["i:" + i.id] || []).length ? `<div class="sup"><span class="label op">Supposition</span><h2>Why it matters</h2>${inThreads["i:" + i.id].map(([t, note]) => `<p>${esc(t.thesis)}</p><p class="sig">From our thread "${esc(t.title)}": ${esc(note)}.</p>`).join("")}</div>` : ""}
   ${sib.length ? `<h2>More from this conflict</h2>${list(sib.map(x => ["i", x]))}` : ""}${src(i)}`;
@@ -529,7 +541,7 @@ function artCyber(y) {
   <h2>Immediate impact</h2><p>${esc(y.impact)}</p>
   <h2>The cost</h2><p>${esc(y.money)}</p>
   <h2>Who is behind it</h2><p>${esc(y.attacker)}</p><p class="mute"><strong>Attribution:</strong> ${esc(CONF[y.conf])}. ${verified(y) ? "We treat this as a verified attribution." : y.conf === "unattributed" ? "No one has been publicly blamed." : "We treat this as a potential, not verified, attribution."}</p>
-  ${bgBlock(y)}
+  ${beforeBlock(y)}${bgBlock(y)}
   ${y.geo || inThreads["c:" + y.id] ? `<div class="sup"><span class="label op">Supposition</span><h2>What it means</h2>${y.geo ? `<p>${esc(y.geo)}</p>` : ""}${(inThreads["c:" + y.id] || []).map(([t, note]) => `<p class="sig">In our thread "${esc(t.title)}" we read it as: ${esc(note)}. ${esc(t.thesis)}</p>`).join("")}</div>` : ""}
   ${rel.length ? `<h2>Related attacks</h2>${list(rel.map(x => ["c", x]))}` : ""}${src(y)}`;
  const side = `<div class="globe" id="gl" data-cap="&lt;p&gt;${esc(esc(y.place))}&lt;/p&gt;"></div>${threadsBox(["c:" + y.id])}<div class="box"><h3>Map it</h3><a class="cta" href="${flyref("cyber", "c", y.id)}">Open on the cyber map</a></div>`;
@@ -545,7 +557,7 @@ function artStatecraft(x) {
   <h2>Who is involved</h2><p>${esc(x.who)}</p>
   ${x.value ? `<h2>${x.type === "election" ? "The result" : "Value and scale"}</h2><p>${esc(x.value)}</p>` : ""}
   ${x.views?.length ? `<h2>Competing accounts</h2><span class="label">Perspectives</span><div class="pov">${x.views.map(v => `<div><b>${esc(v[0])}</b>${esc(v[1])}</div>`).join("")}</div>` : ""}
-  ${bgBlock(x)}
+  ${beforeBlock(x)}${bgBlock(x)}
   ${x.why || (c && OUT[c.id]) ? `<div class="sup"><span class="label op">Supposition</span><h2>Why it matters</h2>${x.why ? `<p>${esc(x.why)}</p>` : ""}${c && OUT[c.id] ? `<p class="sig">On ${esc(c.name)}: ${esc(OUT[c.id][0])}</p>` : ""}</div>` : ""}
   ${rel.length ? `<h2>Related on the map</h2>${list(rel)}` : ""}
   ${same.length ? `<h2>More statecraft</h2>${list(same.map(y => ["s", y]))}` : ""}${src(x)}`;
