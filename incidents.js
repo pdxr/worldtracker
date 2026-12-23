@@ -763,7 +763,7 @@ window.INCIDENTS = [
  who:"Russian forces, according to Canada. Russia has not commented on the building; its Defence Ministry said the overnight strikes hit military, energy and port targets.",
  views:[["Canada","An indefensible threat to a diplomatic mission; the Russian ambassador is being summoned."],["Russia","No comment on the building. Moscow says it strikes only military and infrastructure targets."]],
  also:["CBC","The Canadian Press"],
- before:[["i","ru-canada-arctic-1222","A day earlier Russia's ambassador warned Canada over its Arctic build-up that 'every action produces a counteraction'.","possible"],["c","canada-gac","Weeks earlier, AI-assisted intruders breached Global Affairs Canada's export-permit files; no country has been blamed.","possible"]],
+ before:[["i","ru-canada-arctic-1222","A day earlier Russia's ambassador warned Canada over its Arctic build-up that 'every action produces a counteraction'.","possible"],["c","canada-gac","Weeks earlier, AI-assisted intruders breached Global Affairs Canada's export-permit files; no country has been blamed.","possible"],[null,"Mid-Nov 2026","Russian strikes damaged several European embassies in Kyiv, including the Netherlands', and the EU summoned Russia's chargé d'affaires. Diplomatic buildings have been hit in mass attacks before.","possible"]],
  src:["CP24 (The Canadian Press)","https://www.cp24.com/news/canada/2026/12/23/russian-drones-damage-canadian-diplomatic-building-in-kyiv/"]},
 {id:"odesa-carbomb", date:"2026-12-16", place:"Odesa, Ukraine", lat:46.48, lon:30.72, cat:"sabotage", conflict:"ukraine",
  title:"Car bomb explodes in Odesa as police foil two contract killings",
