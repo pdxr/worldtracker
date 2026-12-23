@@ -428,7 +428,7 @@ cyRender();
 let connMap = null, curThread = TH[0]?.id;
 const G = window.GRAND;
 $("grand").innerHTML = `<span class="label op">Supposition</span><h1 style="margin:6px 0 12px">${esc(G.title)}</h1><p class="mute" style="font-size:20px;line-height:1.45">${esc(G.dek)}</p>${G.body.map((p, n) => `<p${n ? "" : ' class="first"'}>${esc(p)}</p>`).join("")}`;
-$("grand-side").innerHTML = `<h3>The nine threads</h3><ul class="links">${TH.map(t => `<li><a href="${tref(t.id)}"><span>${esc(t.title)}<small>${esc(TCONF[t.conf])}</small></span></a></li>`).join("")}</ul>`;
+$("grand-side").innerHTML = `<h3>The ${TH.length} threads</h3><ul class="links">${TH.map(t => `<li><a href="${tref(t.id)}"><span>${esc(t.title)}<small>${esc(TCONF[t.conf])}</small></span></a></li>`).join("")}</ul>`;
 $("tabs").innerHTML = TH.map(t => `<button data-th="${esc(t.id)}" aria-pressed="false">${esc(t.title)}</button>`).join("");
 $("thread-cards").innerHTML = TH.map(t => `<a class="card" href="${tref(t.id)}"><small><span class="tag conf-${t.conf}">${esc(TCONF[t.conf])}</span>&nbsp; ${t.items.length} linked pins</small><h3>${esc(t.title)}</h3><p>${esc(t.thesis)}</p></a>`).join("");
 $("h-thr").textContent = "Every thread, with our confidence";
