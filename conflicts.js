@@ -356,7 +356,7 @@ window.CONFLICTS = [
  countries:["688","070","Kosovo"], since:"Nov 2024",
  status:"Protest movement's Student List won the 25 Oct 2026 snap election, ending Vučić's 12-year rule; transition under way. Secessionist pressure in Bosnia's Republika Srpska.",
  summary:"The Novi Sad station collapse in 2024 sparked the largest protests in Serbia in decades. Bosnian Serb leader Milorad Dodik's challenge to state institutions and Serbia–Kosovo tensions keep the region on edge.",
- latest:"Vučić conceded on 25 Oct. On 12 Dec blasts destroyed the Prva Iskra explosives plant near Belgrade, killing at least 14; on 19 Dec US officials told the New York Times they believe Russia's GRU sabotaged it. On 21 Dec former PM Miloš Vučević was arrested on corruption suspicions.",
+ latest:"Vučić conceded on 25 Oct. On 12 Dec blasts destroyed the Prva Iskra explosives plant near Belgrade, killing at least 14; on 19 Dec anonymous US officials told the New York Times they blame Russia's GRU, but no evidence has been made public, Serbia's military intelligence says it has seen nothing pointing to sabotage, and Moscow denies it. On 21 Dec former PM Miloš Vučević was arrested on corruption suspicions.",
  figures:"",
  actors:"Serbian government; student movement; Republika Srpska; Kosovo.",
  west:"Concern about stability and Russian and Chinese influence on EU candidate states.",
