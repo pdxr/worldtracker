@@ -3,7 +3,7 @@
 // est:true marks a figure WorldTracker derived from a source's own numbers (explained in note).
 window.STATS = {
  period: "the past 12 months",
- checked: "2026-12-23",
+ checked: "2026-12-24",
  events: 438000,      // base for the "for every pin" comparison (ACLED events, estimate below)
  items: [
   {n: "438,000+", est: true, label: "political violence and protest events recorded worldwide", note: "ACLED coded more than 1,200 events a day from 1 Dec 2025 to 30 Nov 2026, up 10% on the year before. The total is our estimate from that daily average.", src: "ACLED Conflict Index, Dec 2026"},
