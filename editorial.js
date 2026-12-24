@@ -49,7 +49,7 @@ bolivia:["Bolivia's blockades are paused, not over. Fuel shortages and the Moral
 };
 
 // AI-enabled attacks (government or researcher statements that AI tools or agents were used).
-window.AI_IDS = ["us-iis-wave","huggingface","artex-connectwise","eu-commission","canada-gac","us-cybercom","us-unemployment","tajik-mod","us-water"];
+window.AI_IDS = ["deutz-serdia","us-iis-wave","huggingface","artex-connectwise","eu-commission","canada-gac","us-cybercom","us-unemployment","tajik-mod","us-water"];
 
 // The cyber and AI section's lead editorial.
 window.AI_ESSAY = {
