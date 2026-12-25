@@ -224,7 +224,7 @@ window.CONFLICTS = [
  countries:["434"], since:"2011",
  status:"Divided between rival governments in Tripoli and the east; periodic militia clashes.",
  summary:"The Dbeibah government in Tripoli and Khalifa Haftar's forces in the east maintain an uneasy split. Russia uses eastern Libya as a logistics hub for its Africa operations.",
- latest:"Militia fighting in Tripoli flared in 2025; elections remain indefinitely postponed.",
+ latest:"On 24 Dec 2026, Libya's independence day, Khalifa Haftar handed command of his eastern forces to his son Saddam, days after eastern lawmakers appointed him; the Tripoli-based High Council of State rejected the appointment, warning it could deepen divisions. Elections remain indefinitely postponed.", updated:"2026-12-25T12:26:00Z",
  figures:"",
  actors:"Government of National Unity; Haftar's Libyan National Army; Turkey; Russia; Egypt; UAE.",
  west:"Concern about Russian bases on NATO's southern flank and migration flows to Europe.",
