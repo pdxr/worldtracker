@@ -68,7 +68,7 @@ window.CONFLICTS = [
  countries:["422","376"], since:"Oct 2023; Israeli ground invasion Mar 2026",
  status:"June 2026 ceasefire largely ignored; Israeli troops in south Lebanon and regular air strikes.",
  summary:"Hezbollah resumed fire after Khamenei was killed, and Israel invaded southern Lebanon in March 2026. A ceasefire announced on 19 June did not stop the fighting. Lebanon's government is under US pressure to disarm Hezbollah.",
- latest:"Israel struck Lebanon on 15 Dec in the first attack under the new Eisenkot government.",
+ latest:"Israel killed Hezbollah's military chief near Beirut on 26 Dec, its closest strike to the capital since the June ceasefire; Aoun called it a dangerous escalation.",
  figures:"More than 4,000 killed in Lebanon in 2024 alone (Lebanese health ministry); hundreds more in 2026.",
  actors:"Israel; Hezbollah; Lebanese army and government; US and France as ceasefire monitors.",
  west:"Hezbollah is an Iranian-backed terrorist group that must be disarmed; Western states support the Lebanese army as the alternative while urging Israel to respect Lebanese sovereignty.",
