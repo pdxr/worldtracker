@@ -376,16 +376,16 @@ window.CONFLICTS = [
  china:"Beijing condemned the operation, cites UN Charter non-interference, and worries about its loans and oil interests."
 },
 {
- id:"cuba", name:"Cuba under US pressure", region:"Americas", type:"unrest", level:2, lat:21.8, lon:-79.5,
+ id:"cuba", name:"Cuba under US pressure and attack", region:"Americas", type:"flashpoint", level:2, lat:21.8, lon:-79.5,
  countries:["192"], since:"Escalating 2026",
- status:"Grid collapse and shortages; US demands leaders accept exile or face military action.",
+ status:"US airstrike on Havana port on 28 Dec; grid collapse and shortages; US demands leaders accept exile.",
  summary:"Washington cut off Venezuelan oil, imposed tariffs on Cuba's oil suppliers and reportedly offered senior leaders, including Díaz-Canel and Raúl Castro, exile in Turkey.",
- latest:"Havana calls exile reports 'fables' and says any US military action would be an international crime.",
+ latest:"On 28 Dec US F-35s dropped 32 guided bombs on a Havana port facility Washington says held attack drones; Cuba denies having offensive weapons and reports one injured. US officials say no further strikes are planned.",
  figures:"",
- actors:"Cuban government; US; Turkey as possible host.",
+ actors:"Cuban government; US (Southern Command); Turkey as possible host for exiled leaders.",
  west:"Washington seeks regime change; Europeans prefer engagement and worry about a humanitarian crisis.",
- russia:"Russia sends oil and aid and calls the blockade an illegal act of economic war.",
- china:"Beijing provides aid and solar power projects and opposes the embargo."
+ russia:"Russia sends oil and aid, calls the blockade economic war and called the 28 Dec strike an unprovoked act of aggression.",
+ china:"Beijing provides aid and solar power projects, opposes the embargo and strongly condemned the strike as illegal."
 },
 {
  id:"haiti", short:"Haiti", name:"Haiti gang war", region:"Americas", type:"crime", level:3, lat:18.6, lon:-72.3,
