@@ -30,9 +30,9 @@ window.CONFLICTS = [
 {
  id:"iran", short:"Iran war", name:"US–Israeli war with Iran", region:"Middle East", type:"war", level:4, lat:32.0, lon:53.5,
  countries:["364","376"], since:"28 Feb 2026",
- status:"Tenth month; no ceasefire. US naval blockade of Iranian ports since 14 Jul; Iran says it has begun to 'break' it.",
+ status:"War resumed 1–2 Jan 2027 with a joint US–Israeli campaign ('True Alliance'); US naval blockade of Iranian ports since 14 Jul.",
  summary:"US and Israeli strikes on 28 Feb killed Supreme Leader Ali Khamenei and hit nuclear and military sites. Iran answered with missiles and drones against Israel, US bases and Gulf states, and closed the Strait of Hormuz. A two-week truce in April and a Pakistan-brokered interim deal in June both collapsed.",
- latest:"On 2 Dec Trump said he was no longer seeking a deal with Tehran. On 14–15 Dec Iran ordered forces to strike US warships that approach its vessels, Iranian media reported six tankers hit mines in Hormuz, and drones targeted a base in Kuwait. CENTCOM says it has turned back 170 vessels since July.",
+ latest:"Late on 1 Jan the US and Israel launched their widest strikes since July, hitting Tehran, Mashhad and Isfahan; Israeli officials say leaders including Mojtaba Khamenei were targeted. Iran fired missiles at Israel and says its response is under way. Before that, Iran claimed mines set nine tankers alight in Hormuz and Trump had said nothing was imminent.",
  figures:"About 3,400–3,700 killed in Iran (WHO, HRANA, Iranian government); 26 US personnel and about 72 Israelis killed. Iran's seaborne oil exports fell from about 1.8 million to about 0.3 million barrels a day (IMF).",
  actors:"US, Israel; Iran; Gulf states (Saudi Arabia, UAE, Kuwait, Bahrain) after Iranian attacks on them; Hezbollah, the Houthis and Iraqi militias on Iran's side.",
  west:"Washington frames the war as ending Iran's nuclear threat and its network of proxies. European governments back pressure on Tehran but worry about an open-ended war, the energy shock and civilian casualties.",
